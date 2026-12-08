@@ -71,12 +71,7 @@ Works in Chrome, Edge, Brave and other Chromium browsers (Manifest V3).
 Tip: record one clean run of the task. Short, focused recordings give better
 skills than long sessions with many unrelated pages.
 
-## Limits
 
-- Sites that sign every request (rotating signatures, anti-bot tokens) may
-  need the browser path, and some may not replay at all.
-- Only `fetch`/XHR and page documents are kept; WebSocket traffic isn't.
-- Response bodies are capped at 60 KB each.
 
 ---
 
@@ -100,13 +95,7 @@ Claude، فيعيد نفس الشغلة لك بقيم جديدة بدون ما �
 4. **أوقف** ← **صدّر**، وينزل لك الملف في Downloads.
 5. ارفعه في Claude كسكل أو أرفقه في المحادثة، واطلب عادي:
    «عطني شقق إيجار في الملقا تحت 60 ألف».
-
-ما تحتاج تكتب اسم ولا شرح. الاسم يطلع من اسم الموقع، وClaude يفهم وش كنت
-تسوي من ضغطاتك والكلام اللي كتبته.
-
-الإكستنشن يحذف الكوكيز والتوكنات وكلمات المرور قبل التصدير، ويتجاهل طلبات
-التتبّع والإعلانات. بس الردود ممكن يكون فيها بيانات شخصية ظاهرة في الصفحة،
-فراجع الملف قبل ما تشاركه.
+.
 
 ## License
 
