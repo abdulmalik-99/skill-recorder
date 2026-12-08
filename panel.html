@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Skill Recorder</title>
+<style>
+  :root { --fg:#1d1d1f; --muted:#6e6e73; --line:#e5e5ea; --accent:#0a7d4f; --rec:#d70015; }
+  * { box-sizing: border-box; }
+  body { font: 14px/1.5 system-ui, "Segoe UI", Tahoma, sans-serif; color: var(--fg); margin: 0; padding: 16px; }
+  h1 { font-size: 16px; margin: 0 0 4px; }
+  p.sub { color: var(--muted); margin: 0 0 16px; font-size: 13px; }
+  label { display: block; font-size: 12px; color: var(--muted); margin: 12px 0 4px; }
+  input, textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+  textarea { resize: vertical; min-height: 64px; }
+  button { font: inherit; border: 0; border-radius: 8px; padding: 9px 14px; cursor: pointer; }
+  .primary { background: var(--accent); color: #fff; }
+  .danger { background: var(--rec); color: #fff; }
+  .ghost { background: #f2f2f7; color: var(--fg); }
+  button:disabled { opacity: .45; cursor: default; }
+  .row { display: flex; gap: 8px; margin-top: 12px; }
+  .row > * { flex: 1; }
+  .status { display: flex; align-items: center; gap: 8px; margin: 16px 0 8px; font-size: 13px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #c7c7cc; }
+  .dot.on { background: var(--rec); animation: pulse 1.2s infinite; }
+  @keyframes pulse { 50% { opacity: .35; } }
+  .stats { color: var(--muted); font-variant-numeric: tabular-nums; }
+  ul#log { list-style: none; padding: 0; margin: 8px 0 0; max-height: 260px; overflow: auto; border-top: 1px solid var(--line); }
+  ul#log li { padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+  ul#log li .t { color: var(--muted); margin-inline-end: 6px; font-variant-numeric: tabular-nums; }
+  .hint { color: var(--muted); font-size: 12px; margin-top: 6px; }
+  .err { color: var(--rec); font-size: 13px; margin-top: 8px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+  <h1>Skill Recorder</h1>
+  <p class="sub">افتح الموقع، اضغط ابدأ، تصفح، أوقف، صدّر.</p>
+
+  <div class="row">
+    <button id="start" class="primary">ابدأ التسجيل</button>
+    <button id="stop" class="danger" disabled>أوقف</button>
+  </div>
+
+  <div class="status"><span id="dot" class="dot"></span><span id="state">جاهز</span><span id="stats" class="stats"></span></div>
+
+  <div class="row">
+    <button id="export" class="primary" disabled>صدّر ملف ‎.skill</button>
+    <button id="reset" class="ghost" disabled>مسح</button>
+  </div>
+  <div id="err" class="err"></div>
+
+  <ul id="log"></ul>
+
+  <script src="lib.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>

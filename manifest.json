@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Skill Recorder",
+  "version": "0.1.0",
+  "description": "Record a browser workflow once and export it as a Claude skill (.skill).",
+  "permissions": ["debugger", "sidePanel", "tabs", "downloads"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "side_panel": { "default_path": "panel.html" },
+  "action": { "default_title": "Skill Recorder" },
+  "content_scripts": [
+    { "matches": ["<all_urls>"], "js": ["content.js"], "run_at": "document_start" }
+  ]
+}
